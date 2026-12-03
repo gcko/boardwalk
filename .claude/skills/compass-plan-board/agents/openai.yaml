@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compass Plan Board"
+  short_description: "Put a Boardwalk GitHub Project on the Compass plan board"
+  default_prompt: "Use $compass-plan-board to add the given Boardwalk GitHub Project to the Compass plan board."
