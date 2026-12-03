@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sync Boardwalk Docs"
+  short_description: "Reconcile Boardwalk's Markdown docs with the code"
+  default_prompt: "Use $sync-docs to reconcile Boardwalk's documentation before a pull request."

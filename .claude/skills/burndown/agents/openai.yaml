@@ -1,0 +1,4 @@
+interface:
+  display_name: "Boardwalk Burndown"
+  short_description: "Plan, build, land and reconcile Boardwalk GitHub issues, milestones or Projects"
+  default_prompt: "Use $burndown to plan, build and reconcile the given Boardwalk GitHub issue, issue list, milestone or Project."

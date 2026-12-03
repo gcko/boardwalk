@@ -58,3 +58,5 @@ Project names use the familiar game names. The games themselves use their own na
 keeps them kid-friendly (no mines or gallows) and avoids trademarked titles.
 
 This repository uses SHA-256 Git object IDs. Clone it with Git 2.29 or newer.
+
+<!-- docs-synced-through: 0d52457 (2026-12-03) -->
