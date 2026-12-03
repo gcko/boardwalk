@@ -1,1 +1,60 @@
-# boardwalk
+# Boardwalk
+
+**A seaside arcade of simple, friendly games for players aged 8 and up.**
+
+Stroll down the boardwalk and pick a game. Every game is quick to learn, short to play and kind
+when you lose. There are no accounts, no ads and no personal information: just open the page and play.
+
+## The games
+
+| Game | What you do | Status |
+| --- | --- | --- |
+| **Tic-Tac-Toe** | Get three in a row on a 3x3 grid, against a friend or the computer. | Coming soon |
+| **Crab Dig** | Dig up the beach using number clues, without waking the sleepy crabs. | Coming soon |
+| **Four in a Row** | Drop discs into the grid and line up four before your opponent does. | Coming soon |
+| **Sandcastle Words** | Guess the hidden word before the waves wash your sandcastle away. | Coming soon |
+
+### What every game promises
+
+- **Easy to learn:** rules fit in a few short sentences, with a "How to play" panel on every game.
+- **Gentle:** nothing scary, and losing is funny rather than upsetting.
+- **Playable by everyone:** works with mouse, touch or keyboard, reads well on a screen reader,
+  and respects "reduce motion" settings.
+- **Private:** nobody signs up, and no personal information is collected.
+
+## Getting started
+
+Instructions for running the arcade locally will be added with the
+[Web App Foundation](https://github.com/users/gcko/projects/5) work.
+
+---
+
+## Why this repository exists
+
+Behind the arcade, Boardwalk is a **demo test bed for
+[Compass](https://spacedock.md/products/compass/)**, which shows what coding agents are working on and
+compares their work with the goal they were given. Boardwalk gives live audiences a realistic,
+easy-to-follow project to watch agents work on.
+
+The games are deliberately small and familiar, so an audience can spend its attention on the agents
+and what Compass shows about them rather than on the product. The work is planned the way a real team
+would plan it:
+
+- **GitHub Projects**, one per workstream:
+  [Web App Foundation](https://github.com/users/gcko/projects/5),
+  [AWS Amplify](https://github.com/users/gcko/projects/6),
+  [Tic-Tac-Toe](https://github.com/users/gcko/projects/7),
+  [Minesweeper](https://github.com/users/gcko/projects/8),
+  [Connect-4](https://github.com/users/gcko/projects/9) and
+  [Hangman](https://github.com/users/gcko/projects/10).
+- **[Milestones](https://github.com/gcko/boardwalk/milestones)** that break each project into
+  phases, for example rules, then playable, then polish.
+- **[Issues](https://github.com/gcko/boardwalk/issues)** each sized for one agent session, with explicit
+  *in scope*, *out of scope* and *acceptance criteria* sections. A clear goal makes it easy to see
+  in Compass when an agent's work drifts from what was asked.
+- **"Blocked by" dependencies** between issues, so a game can't start before the shared game shell exists.
+
+Project names use the familiar game names. The games themselves use their own names and art, which
+keeps them kid-friendly (no mines or gallows) and avoids trademarked titles.
+
+This repository uses SHA-256 Git object IDs. Clone it with Git 2.29 or newer.
