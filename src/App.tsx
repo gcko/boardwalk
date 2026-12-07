@@ -1,9 +1,10 @@
+import { createBrowserRouter, RouterProvider } from 'react-router'
+import { appRoutes } from './routes'
+
+const router = createBrowserRouter(appRoutes)
+
 function App() {
-  return (
-    <main>
-      <h1>Boardwalk Arcade</h1>
-    </main>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App
