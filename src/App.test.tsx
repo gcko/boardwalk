@@ -16,10 +16,12 @@ function Counter() {
 }
 
 describe('App', () => {
-  it('renders the arcade heading', () => {
+  it('renders the arcade heading', async () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Boardwalk Arcade' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Boardwalk Arcade' }),
+    ).toBeInTheDocument()
   })
 })
 
