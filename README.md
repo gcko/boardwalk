@@ -50,6 +50,8 @@ under `src/`.
 | `npm run typecheck` | Type-checks the project in strict mode without building it. |
 | `npm run lint` | Checks the code with ESLint, including accessibility rules for JSX. Any warning fails it. |
 | `npm run format` | Runs Prettier. Add `-- --check` to see which files need formatting, or `-- --write` to fix them. |
+| `npm test` | Runs the tests once with Vitest. |
+| `npm run test:coverage` | Runs the tests once and writes a coverage report to `coverage/`. |
 
 ---
 
