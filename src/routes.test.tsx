@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { routes } from './routes'
+import { appRoutes, routes } from './routes'
 
 const closedHeading = 'This part of the boardwalk is closed!'
 
@@ -13,6 +13,16 @@ function renderAt(path: string) {
 }
 
 describe('routes', () => {
+  it('shows a loading message until the first page is ready', async () => {
+    render(<RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: ['/'] })} />)
+
+    expect(screen.getByRole('status')).toHaveTextContent('Getting the arcade ready...')
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Boardwalk Arcade' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
   it('shows the arcade home at /', async () => {
     renderAt('/')
 
@@ -26,6 +36,9 @@ describe('routes', () => {
 
     expect(
       await screen.findByRole('heading', { level: 1, name: closedHeading }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText("We can't find that page. Let's head back to the games."),
     ).toBeInTheDocument()
   })
 
@@ -64,12 +77,17 @@ describe('routes', () => {
     expect(router.state.location.pathname).toBe('/')
   })
 
-  it('loads every route component lazily', () => {
+  // Separate chunks per page are confirmed by `npm run build`; this guards the
+  // route shape and that each lazy module really provides a page component.
+  it('loads every route component lazily', async () => {
     expect(routes.length).toBeGreaterThan(0)
     for (const route of routes) {
-      expect(route.lazy).toBeTypeOf('function')
       expect(route.Component).toBeUndefined()
       expect(route.element).toBeUndefined()
+      expect(route.lazy).toBeTypeOf('function')
+      if (typeof route.lazy !== 'function') continue
+      const loaded = await route.lazy()
+      expect(loaded.Component).toBeTypeOf('function')
     }
   })
 })
