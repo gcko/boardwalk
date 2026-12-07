@@ -22,10 +22,32 @@ when you lose. There are no accounts, no ads and no personal information: just o
   and respects "reduce motion" settings.
 - **Private:** nobody signs up, and no personal information is collected.
 
-## Getting started
+## Developer setup
 
-Instructions for running the arcade locally will be added with the
-[Web App Foundation](https://github.com/users/gcko/projects/5) work.
+Boardwalk is a [React](https://react.dev/) and TypeScript app built with [Vite](https://vite.dev/).
+
+You need:
+
+- Node.js 26. The version is pinned in `.nvmrc` and in `package.json` `engines`. With
+  [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the repository to switch to it.
+- Git 2.29 or newer, because this repository uses SHA-256 object IDs.
+
+Install the dependencies, then start the development server:
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the address it prints (usually <http://localhost:5173>). The page reloads as you edit files
+under `src/`.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server with hot reload. |
+| `npm run build` | Type-checks the project, then builds the production site into `dist/`. |
+| `npm run preview` | Serves the `dist/` build locally, so you can check it before it ships. |
+| `npm run typecheck` | Type-checks the project in strict mode without building it. |
 
 ---
 
@@ -56,7 +78,5 @@ would plan it:
 
 Project names use the familiar game names. The games themselves use their own names and art, which
 keeps them kid-friendly (no mines or gallows) and avoids trademarked titles.
-
-This repository uses SHA-256 Git object IDs. Clone it with Git 2.29 or newer.
 
 <!-- docs-synced-through: 0d52457 (2026-12-03) -->

@@ -1,3 +1,20 @@
 # Local agent worktrees and settings
 .claude/worktrees/
 .claude/settings.local.json
+
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
