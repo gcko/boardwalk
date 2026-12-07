@@ -48,6 +48,8 @@ under `src/`.
 | `npm run build` | Type-checks the project, then builds the production site into `dist/`. |
 | `npm run preview` | Serves the `dist/` build locally, so you can check it before it ships. |
 | `npm run typecheck` | Type-checks the project in strict mode without building it. |
+| `npm run lint` | Checks the code with ESLint, including accessibility rules for JSX. Any warning fails it. |
+| `npm run format` | Runs Prettier. Add `-- --check` to see which files need formatting, or `-- --write` to fix them. |
 
 ---
 
