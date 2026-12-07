@@ -53,6 +53,10 @@ under `src/`.
 | `npm test` | Runs the tests once with Vitest. |
 | `npm run test:coverage` | Runs the tests once and writes a coverage report to `coverage/`. |
 
+GitHub Actions runs `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` on every
+pull request and on every push to `main`, using the Node version in `.nvmrc`. The workflow is
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
 ---
 
 ## Why this repository exists
