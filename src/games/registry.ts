@@ -23,7 +23,7 @@ export const games: readonly GameEntry[] = [
     slug: 'tic-tac-toe',
     title: 'Tic-Tac-Toe',
     tagline: 'Get three in a row on a 3x3 grid, against a friend or the computer.',
-    icon: '❌',
+    icon: '⭕',
     status: 'coming-soon',
   },
   {

@@ -1,5 +1,8 @@
+import { lazy } from 'react'
 import { describe, expect, it } from 'vitest'
-import { games } from './registry'
+import { games, type GameEntry } from './registry'
+
+const lazyGame = lazy(() => Promise.resolve({ default: () => null }))
 
 describe('game registry', () => {
   it('lists the four planned games in order, all coming soon', () => {
@@ -23,9 +26,16 @@ describe('game registry', () => {
     expect(new Set(slugs).size).toBe(slugs.length)
   })
 
-  it('gives every ready game a lazy component', () => {
-    for (const game of games) {
-      if (game.status === 'ready') expect(game.component).toBeDefined()
-    }
+  it('needs a lazy component for a ready game, and none for a coming-soon game', () => {
+    // Checked by `npm run typecheck`: each @ts-expect-error fails the build if
+    // the entry below it ever starts to compile.
+    const details = { slug: 'sample', title: 'Sample', tagline: 'A sample.', icon: '🐚' }
+    // @ts-expect-error a ready game must have a component
+    const readyWithoutComponent: GameEntry = { ...details, status: 'ready' }
+    const comingSoon: GameEntry = { ...details, status: 'coming-soon' }
+    // @ts-expect-error a coming-soon game has no component yet
+    const comingSoonWithComponent: GameEntry = { ...comingSoon, component: lazyGame }
+
+    expect([readyWithoutComponent, comingSoonWithComponent]).toHaveLength(2)
   })
 })
