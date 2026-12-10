@@ -1,8 +1,15 @@
 import type { RouteObject } from 'react-router'
 
+// Only added to `routes` when running `npm run dev`, so a production build
+// leaves the demo page out and the friendly 404 page answers instead.
+const devRoutes: RouteObject[] = [
+  { path: '/dev/game-shell', lazy: () => import('./pages/GameShellDemoPage') },
+]
+
 export const routes: RouteObject[] = [
   { path: '/', lazy: () => import('./pages/HomePage') },
   { path: '/games/:slug', lazy: () => import('./pages/GamePage') },
+  ...(import.meta.env.DEV ? devRoutes : []),
   { path: '*', lazy: () => import('./pages/NotFoundPage') },
 ]
 

@@ -42,6 +42,9 @@ npm run dev
 Open the address it prints (usually <http://localhost:5173>). The page reloads as you edit files
 under `src/`.
 
+`npm run dev` also serves a demo of the shared game frame at `/dev/game-shell`; it is left out of
+production builds.
+
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the development server with hot reload. |

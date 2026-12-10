@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { appRoutes, routes } from './routes'
 
 const closedHeading = 'This part of the boardwalk is closed!'
@@ -89,5 +89,47 @@ describe('routes', () => {
       const loaded = await route.lazy()
       expect(loaded.Component).toBeTypeOf('function')
     }
+  })
+
+  it('shows the GameShell demo page at /dev/game-shell during development', async () => {
+    renderAt('/dev/game-shell')
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'GameShell demo' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Your game board goes here.')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Your turn!')
+  })
+
+  it('resets the demo status when New game is pressed', async () => {
+    const user = userEvent.setup()
+    renderAt('/dev/game-shell')
+
+    await user.click(await screen.findByRole('button', { name: 'Pretend to play' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Nice move!')
+
+    await user.click(screen.getByRole('button', { name: 'New game' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Your turn!')
+  })
+})
+
+describe('routes outside development', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  })
+
+  it('leaves the demo route out and shows the friendly 404 page', async () => {
+    vi.stubEnv('DEV', false)
+    vi.resetModules()
+    const { routes: prodRoutes } = await import('./routes')
+
+    expect(prodRoutes.some((route) => route.path === '/dev/game-shell')).toBe(false)
+
+    const router = createMemoryRouter(prodRoutes, { initialEntries: ['/dev/game-shell'] })
+    render(<RouterProvider router={router} />)
+    expect(
+      await screen.findByRole('heading', { level: 1, name: closedHeading }),
+    ).toBeInTheDocument()
   })
 })
