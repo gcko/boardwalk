@@ -23,6 +23,17 @@ describe('routes', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
+  it('keeps the settings menu in a header on every page, including the 404 page', async () => {
+    for (const path of ['/', '/nowhere']) {
+      const router = createMemoryRouter(appRoutes, { initialEntries: [path] })
+      const { unmount } = render(<RouterProvider router={router} />)
+
+      expect(await screen.findByRole('main')).toBeInTheDocument()
+      expect(screen.getByRole('banner')).toHaveTextContent('Settings')
+      unmount()
+    }
+  })
+
   it('shows the arcade home at /', async () => {
     renderAt('/')
 

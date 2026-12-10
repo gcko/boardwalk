@@ -21,6 +21,9 @@ when you lose. There are no accounts, no ads and no personal information: just o
 - **Playable by everyone:** works with mouse, touch or keyboard, reads well on a screen reader,
   and respects "reduce motion" settings.
 - **Private:** nobody signs up, and no personal information is collected.
+- **Remembers your settings:** the Settings menu at the top of every page turns sound on or off and
+  asks for less motion. Less motion starts out matching your device. Your choices are saved on this
+  device only.
 
 ## Developer setup
 
