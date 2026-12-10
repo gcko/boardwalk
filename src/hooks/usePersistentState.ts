@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { SetStateAction } from 'react'
 
 // Storage can be missing, blocked or full (private browsing, strict settings),
@@ -29,16 +29,19 @@ export function usePersistentState<T>(
   isValid?: (value: unknown) => value is T,
 ) {
   const [value, setValue] = useState<T>(() => readStored(key, initial, isValid))
+  // Only this setter changes the value, so the ref always holds the latest one.
+  // Resolving here, outside React's updater, keeps the storage write out of
+  // render, so it happens exactly once per change.
+  const latest = useRef(value)
 
   // Only written when the player chooses, never on mount, so a missing key
-  // still means "nothing chosen yet".
+  // still means "nothing chosen yet". The key is expected to stay the same.
   const setAndSave = useCallback(
     (next: SetStateAction<T>) => {
-      setValue((previous) => {
-        const resolved = next instanceof Function ? next(previous) : next
-        writeStored(key, resolved)
-        return resolved
-      })
+      const resolved = next instanceof Function ? next(latest.current) : next
+      latest.current = resolved
+      setValue(resolved)
+      writeStored(key, resolved)
     },
     [key],
   )

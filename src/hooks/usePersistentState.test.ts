@@ -1,4 +1,5 @@
 import { act, renderHook } from '@testing-library/react'
+import { StrictMode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { usePersistentState } from './usePersistentState'
 
@@ -39,6 +40,19 @@ describe('usePersistentState', () => {
 
     expect(result.current[0]).toBe(3)
     expect(window.localStorage.getItem('test.key')).toBe('3')
+  })
+
+  it('saves once per change, even in StrictMode', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem')
+    const { result } = renderHook(() => usePersistentState('test.key', 1), {
+      wrapper: StrictMode,
+    })
+
+    act(() => result.current[1]((previous) => previous + 1))
+
+    expect(result.current[0]).toBe(2)
+    expect(setItem).toHaveBeenCalledTimes(1)
+    expect(setItem).toHaveBeenCalledWith('test.key', '2')
   })
 
   it('remembers the value after a reload', () => {
