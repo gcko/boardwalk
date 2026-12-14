@@ -69,10 +69,10 @@ describe('GameShell', () => {
     expect(props.onNewGame).toHaveBeenCalledTimes(1)
   })
 
-  it('links Back to arcade to the home page and goes there', async () => {
+  it('links Back to the arcade to the home page and goes there', async () => {
     const user = userEvent.setup()
     const { router } = renderShell()
-    const link = screen.getByRole('link', { name: 'Back to arcade' })
+    const link = screen.getByRole('link', { name: 'Back to the arcade' })
     expect(link).toHaveAttribute('href', '/')
 
     await user.click(link)

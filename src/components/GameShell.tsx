@@ -25,7 +25,7 @@ export function GameShell({ title, howToPlay, status, onNewGame, children }: Gam
       <button type="button" onClick={onNewGame}>
         New game
       </button>
-      <Link to="/">Back to arcade</Link>
+      <Link to="/">Back to the arcade</Link>
     </main>
   )
 }
