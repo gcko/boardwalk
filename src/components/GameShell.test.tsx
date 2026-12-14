@@ -33,6 +33,13 @@ function renderShell(overrides: Partial<Parameters<typeof GameShell>[0]> = {}) {
 }
 
 describe('GameShell', () => {
+  it('renders exactly one main landmark and one level-1 heading', () => {
+    renderShell()
+
+    expect(screen.getAllByRole('main')).toHaveLength(1)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  })
+
   it('shows the game title as the main heading', () => {
     renderShell()
     expect(screen.getByRole('heading', { level: 1, name: 'Tic-Tac-Toe' })).toBeInTheDocument()

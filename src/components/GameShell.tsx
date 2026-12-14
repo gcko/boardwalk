@@ -8,7 +8,11 @@ export type GameShellProps = {
   onNewGame: () => void
   children: ReactNode
 }
-
+/**
+ * The root of every game page.
+ * Provides the page's only <main> landmark and <h1> heading.
+ * Game components must not add another <main> or page heading.
+ */
 export function GameShell({ title, howToPlay, status, onNewGame, children }: GameShellProps) {
   return (
     <main>
